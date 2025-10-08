@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Learning Dashboard</title>
+  <link href="./css/style.css" rel="stylesheet">
+</head>
+<body class="text-gray-900 font-sans"
+      style="background-color:#ffffff; 
+             background-image: linear-gradient(rgba(0,123,255,0.03) 1px, transparent 1px),
+                               linear-gradient(90deg, rgba(0,123,255,0.03) 1px, transparent 1px);
+             background-size: 40px 40px;">
+
+  <!-- Navigation -->
+  <!-- Navigation -->
+<nav class="flex items-center justify-between px-8 py-4 bg-white shadow-sm">
+  <div class="text-2xl font-bold text-blue-700">⚡MyWebsite</div>
+  <ul class="hidden md:flex items-center gap-8">
+    <li><a href="#" class="hover:text-blue-600 transition">Home</a></li>
+    <li><a href="#" class="hover:text-blue-600 transition">Generate</a></li>
+    <li><a href="#" class="hover:text-blue-600 transition">Profile</a></li>
+  </ul>
+  <!-- Link to login.html -->
+  <a href="login.html" 
+     class="ml-auto md:ml-0 bg-blue-700 hover:bg-blue-500 text-white font-semibold px-4 py-2 rounded-lg transition">
+    Get Started
+  </a>
+</nav>
+
+
+  <!-- Hero Section -->
+  <section class="grid md:grid-cols-2 gap-8 items-center px-8 md:px-16 py-12">
+    <!-- Left Text -->
+    <div class="space-y-6">
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-blue-800">
+        Transform <br>
+        <span class="text-blue-400">Your Learning</span> <br>
+        With AI Assistance
+      </h1>
+      <p class="text-gray-600 max-w-md">
+        Talk to our AI assistant and get personalized study plans and learning exercises tailored just for you.
+      </p>
+
+      <!-- Stats -->
+      <div class="flex flex-wrap gap-6 mt-4">
+        <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg shadow">
+          <div class="text-lg font-bold">500+</div>
+          <div class="text-sm">Active Learners</div>
+        </div>
+        <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg shadow">
+          <div class="text-lg font-bold">3 min</div>
+          <div class="text-sm">Plan Generation</div>
+        </div>
+        <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg shadow">
+          <div class="text-lg font-bold">100%</div>
+          <div class="text-sm">Personalized</div>
+        </div>
+      </div>
+
+      <button class="mt-6 bg-gradient-to-r from-blue-500 to-blue-700 text-white font-semibold px-6 py-3 rounded-lg hover:from-blue-600 hover:to-blue-800 transition">
+        Start Learning →
+      </button>
+    </div>
+
+    <!-- Right AI Card -->
+    <div class="bg-white border border-blue-100 rounded-xl shadow-lg p-6 flex flex-col items-center">
+      <img src="https://images.unsplash.com/photo-1558346547-4439467bd1d5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+           alt="AI Learning Bot" class="rounded-lg mb-4 w-full h-48 object-cover">
+      <div class="bg-gray-100 w-full p-4 rounded-lg font-mono text-sm text-blue-900">
+        ./ LEARNING ANALYSIS COMPLETE<br>
+        01 30 min Apache Tomcat<br>
+        02 20 min Java<br>
+        03 10 min Bootstrap
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-500 text-sm py-6">
+    ⚡ MyWebsite © 2025 | Elegant Learning Edition
+  </footer>
+
+</body>
+</html>
