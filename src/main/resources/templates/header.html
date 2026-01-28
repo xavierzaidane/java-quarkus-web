@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{title ?: 'Product Manager'}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 0.75rem;
+            min-width: 200px;
+            z-index: 1000;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-menu a,
+        .dropdown-menu form button {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.25rem;
+            color: #374151;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            background: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover,
+        .dropdown-menu form button:hover {
+            background: #f0fdf4;
+            color: #10b981;
+        }
+
+        .dropdown-menu a:first-child {
+            border-radius: 0.75rem 0.75rem 0 0;
+        }
+
+        .dropdown-menu a:last-of-type,
+        .dropdown-menu form button {
+            border-radius: 0 0 0.75rem 0.75rem;
+        }
+
+        .dropdown-menu form button {
+            color: #dc2626;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .dropdown-menu form button:hover {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-gradient {
+            background: #0c1323;
+        }
+
+        .profile-avatar:hover {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: flex-end;
+            gap: 2rem;
+        }
+
+        .auth-section {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-gradient shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand -->
+                <a href="/" class="flex items-center gap-2 text-white hover:text-emerald-300 transition">
+                   <span class="text-xl font-bold">
+                        Xiwen<span class="bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent">box</span>
+                    </span>
+                </a>
+
+                <!-- Nav Container -->
+                <div class="nav-container">
+                    <!-- Nav Links -->
+                    <div class="nav-links">
+                        <a href="/" class="text-gray-300 hover:text-white font-semibold transition px-3 py-2 rounded-lg {#if navActive == 'home'}bg-emerald-600 text-white{/if}">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                        <a href="/shop" class="text-gray-300 hover:text-white font-semibold transition px-3 py-2 rounded-lg {#if navActive == 'shop'}bg-emerald-600 text-white{/if}">
+                            <i class="fas fa-shopping-bag mr-2"></i>Shop
+                        </a>
+                        {#if user}
+                        <a href="/view-products" class="text-gray-300 hover:text-white font-semibold transition px-3 py-2 rounded-lg {#if navActive == 'products'}bg-emerald-600 text-white{/if}">
+                            <i class="fas fa-box mr-2"></i>Products
+                        </a>
+
+                         <a href="/view-cart" class="text-gray-300 hover:text-white font-semibold transition px-3 py-2 rounded-lg {#if navActive == 'cart'}bg-emerald-600 text-white{/if}">
+                            <i class="fas fa-shopping-cart mr-2"></i>Cart
+                        </a>
+                        {/if}
+                       
+                    </div>
+
+                    <!-- Auth Section -->
+                    <div class="auth-section">
+                        {#if user}
+                            <!-- Profile Dropdown -->
+                            <div class="profile-dropdown">
+                                <button type="button" onclick="toggleProfileMenu()" class="profile-avatar" title="{user.username}">
+                                    {user.username.substring(0, 1).toUpperCase()}
+                                </button>
+                                <div id="profileMenu" class="dropdown-menu">
+                                    <a href="/profile">
+                                        <i class="fas fa-user text-emerald-600"></i>
+                                        <span>My Profile</span>
+                                    </a>
+                                    <a href="/view-cart">
+                                        <i class="fas fa-shopping-cart text-emerald-600"></i>
+                                        <span>My Cart</span>
+                                    </a>
+                                    <form action="/logout" method="post">
+                                        <button type="submit">
+                                            <i class="fas fa-sign-out-alt text-red-600"></i>
+                                            <span>Logout</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        {#else}
+                            <!-- Login/Register Buttons -->
+                            <a href="/login" class="text-gray-300 hover:text-white font-semibold transition px-4 py-2 rounded-lg border border-emerald-600 hover:bg-emerald-600 hover:text-white">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Login
+                            </a>
+                            <a href="/register" class="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold py-2 px-4 rounded-lg transition duration-200 flex items-center gap-2 shadow-lg">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Register</span>
+                            </a>
+                        {/if}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileDropdown = document.querySelector('.profile-dropdown');
+            if (profileDropdown && !profileDropdown.contains(event.target)) {
+                document.getElementById('profileMenu').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

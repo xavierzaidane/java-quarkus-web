@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafb 0%, #f0fdf4 100%);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 75%, #10b981 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .empty-cart {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 2px dashed rgba(16, 185, 129, 0.2);
+            border-radius: 2rem;
+            padding: 4rem 2rem;
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .empty-cart i {
+            font-size: 5rem;
+            color: rgba(16, 185, 129, 0.2);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-cart h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #111827;
+            margin-bottom: 1rem;
+        }
+
+        .empty-cart p {
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .empty-cart a {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 0.875rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .empty-cart a:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .cart-section-header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-section-header h2 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .cart-section-header i {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.5rem;
+        }
+
+        .cart-container {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .cart-footer {
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border-top: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .cart-footer button {
+            color: #dc2626;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cart-footer button:hover {
+            color: #b91c1c;
+            transform: translateX(-4px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border-bottom: 2px solid rgba(16, 185, 129, 0.2);
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            color: #065f46;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
+        }
+
+        td {
+            padding: 1.5rem;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+
+        .product-cell {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .product-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .product-info h4 {
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 0.25rem 0;
+        }
+
+        .product-info p {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .price-cell {
+            text-align: right;
+            font-weight: 700;
+            color: #10b981;
+            font-size: 1.1rem;
+        }
+
+        .quantity-form {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .quantity-input {
+            width: 70px;
+            padding: 0.6rem 0.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            color: #111827;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .quantity-input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            background: rgba(16, 185, 129, 0.02);
+        }
+
+        .update-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+        }
+
+        .update-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .remove-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+        }
+
+        .remove-btn:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            animation: slideIn 0.6s ease-out 0.2s backwards;
+            position: sticky;
+            top: 6rem;
+        }
+
+        .summary-header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .summary-header h3 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .summary-header i {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.5rem;
+        }
+
+        .summary-details {
+            padding: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-row:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .summary-row span:first-child {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .summary-row span:last-child {
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .summary-row.total {
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 2px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .summary-row.total span:first-child {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .summary-row.total span:last-child {
+            font-size: 2rem;
+            background: linear-gradient(120deg, #10b981 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .summary-total {
+            padding-top: 2rem;
+            margin-top: 1rem;
+            border-top: 2px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            font-weight: 700;
+            padding: 1rem 1.5rem;
+            border-radius: 0.875rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .continue-shopping-btn {
+            width: 100%;
+            border: 2px solid #10b981;
+            color: #10b981;
+            font-weight: 700;
+            padding: 1rem 1.5rem;
+            border-radius: 0.875rem;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .continue-shopping-btn:hover {
+            background: #10b981;
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .security-info {
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border-top: 1px solid rgba(16, 185, 129, 0.1);
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .security-info i {
+            color: #10b981;
+            margin-right: 0.5rem;
+        }
+
+        .page-content {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @media (max-width: 1024px) {
+            .summary-card {
+                position: relative;
+                top: auto;
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    {#include header.html /}
+
+    <!-- Page Header -->
+    <div class="page-header text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 page-header-content">
+            <h1 class="text-5xl md:text-6xl font-black mb-3 flex items-center gap-3">
+                <i class="fas fa-shopping-cart text-emerald-300"></i>
+                <span>Shopping Cart</span>
+            </h1>
+            <p class="text-xl text-emerald-100">Review and manage your items</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        {#if items.size == 0}
+            <!-- Empty Cart -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <h2>Your cart is empty</h2>
+                <p>Start shopping to add items to your cart</p>
+                <a href="/shop" class="inline-flex">
+                    <i class="fas fa-arrow-left"></i>Continue Shopping
+                </a>
+            </div>
+        {#else}
+            <div class="page-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Cart Items -->
+                    <div class="lg:col-span-2">
+                        <div class="cart-container">
+                            <!-- Table Header -->
+                            <div class="cart-section-header">
+                                <i class="fas fa-boxes"></i>
+                                <h2>Cart Items ({items.size})</h2>
+                            </div>
+
+                            <!-- Items -->
+                            <div class="overflow-x-auto">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th style="text-align: right;">Price</th>
+                                            <th style="text-align: center;">Quantity</th>
+                                            <th style="text-align: right;">Subtotal</th>
+                                            <th style="text-align: center;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {#for item in items}
+                                        <tr>
+                                            <td>
+                                                <div class="product-cell">
+                                                    <div class="product-icon">
+                                                        <i class="fas fa-box"></i>
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h4>{item.product.name}</h4>
+                                                        <p>ID: {item.product.id}</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="price-cell">${item.unitPrice}</td>
+                                            <td>
+                                                <form action="/view-cart/update" method="post" class="quantity-form">
+                                                    <input type="hidden" name="itemId" value="{item.id}">
+                                                    <input type="number" name="quantity" value="{item.quantity}" min="0" class="quantity-input">
+                                                    <button type="submit" class="update-btn">
+                                                        <i class="fas fa-sync-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                            <td class="price-cell">${item.subtotal}</td>
+                                            <td>
+                                                <form action="/view-cart/remove" method="post">
+                                                    <input type="hidden" name="itemId" value="{item.id}">
+                                                    <button type="submit" class="remove-btn">
+                                                        <i class="fas fa-trash"></i>
+                                                        <span>Remove</span>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        {/for}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Clear Cart Button -->
+                            <div class="cart-footer">
+                                <form action="/view-cart/clear" method="post" class="inline">
+                                    <button type="submit">
+                                        <i class="fas fa-trash-alt"></i>Clear All Items
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="lg:col-span-1">
+                        <div class="summary-card">
+                            <!-- Summary Header -->
+                            <div class="summary-header">
+                                <i class="fas fa-receipt"></i>
+                                <h3>Order Summary</h3>
+                            </div>
+
+                            <!-- Summary Details -->
+                            <div class="summary-details">
+                                <!-- Item Count -->
+                                <div class="summary-row">
+                                    <span>Items ({items.size})</span>
+                                    <span>{items.size}</span>
+                                </div>
+
+                                <!-- Subtotal -->
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span>${total}</span>
+                                </div>
+
+                                <!-- Shipping -->
+                                <div class="summary-row">
+                                    <span>Shipping</span>
+                                    <span style="color: #10b981; font-weight: 700;">FREE</span>
+                                </div>
+
+                                <!-- Tax -->
+                                <div class="summary-row">
+                                    <span>Tax</span>
+                                    <span>$0.00</span>
+                                </div>
+
+                                <!-- Total -->
+                                <div class="summary-row total">
+                                    <span>Total</span>
+                                    <span>${total}</span>
+                                </div>
+
+                                <!-- Checkout Button -->
+                                <form action="/view-cart/checkout" method="post" class="summary-total">
+                                    <button type="submit" class="checkout-btn">
+                                        <i class="fas fa-credit-card"></i>Checkout
+                                    </button>
+                                </form>
+
+                                <!-- Continue Shopping -->
+                                <a href="/shop" class="continue-shopping-btn">
+                                    <i class="fas fa-arrow-left mr-2"></i>Continue Shopping
+                                </a>
+                            </div>
+
+                            <!-- Security Info -->
+                            <div class="security-info">
+                                <i class="fas fa-lock"></i>Your payment is secure
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {/if}
+
+    </div>
+
+    {#include footer.html /}
+
+</body>
+</html>

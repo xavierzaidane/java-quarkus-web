@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Xiwenbox</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #348377 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            animation: float 20s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 25s ease-in-out infinite reverse;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            50% {
+                transform: translateY(30px) translateX(20px);
+            }
+        }
+
+        .register-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .register-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: stretch;
+            max-width: 1100px;
+            width: 100%;
+            height: auto;
+        }
+
+        .register-content {
+            color: white;
+            animation: slideInLeft 0.8s ease-out;
+            padding-right: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-content h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+        }
+
+        .register-content .highlight {
+            background: linear-gradient(120deg, #10b981 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .register-content p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 3px solid #10b981;
+            border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background: rgba(16, 185, 129, 0.2);
+            transform: translateX(8px);
+        }
+
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .benefit-text h3 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.15rem;
+        }
+
+        .benefit-text p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: slideInRight 0.8s ease-out;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+       .form-card::-webkit-scrollbar {
+    width: 5px;
+}
+
+.form-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.form-card::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
+.form-card::-webkit-scrollbar-thumb:hover {
+    background: rgba(16, 185, 129, 0.3);
+}
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .logo-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        .form-header h2 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-header p {
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+            background: rgba(16, 185, 129, 0.01);
+        }
+
+        .form-input-wrapper {
+            position: relative;
+        }
+
+        .form-input-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #10b981;
+            font-size: 0.9rem;
+            pointer-events: none;
+            cursor: pointer;
+        }
+
+        .helper-text {
+            color: #9ca3af;
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .password-strength {
+            margin-top: 0.3rem;
+            height: 2px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .password-strength-bar.weak {
+            width: 33%;
+            background: #ef4444;
+        }
+
+        .password-strength-bar.medium {
+            width: 66%;
+            background: #f59e0b;
+        }
+
+        .password-strength-bar.strong {
+            width: 100%;
+            background: #10b981;
+        }
+
+        .password-strength-text {
+            font-size: 0.65rem;
+            margin-top: 0.2rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding: 0.7rem;
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 0.6rem;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 0.15rem;
+            cursor: pointer;
+            accent-color: #10b981;
+            flex-shrink: 0;
+        }
+
+        .terms-checkbox label {
+            margin: 0;
+            font-size: 0.7rem;
+            color: #6b7280;
+            cursor: pointer;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .terms-checkbox a {
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .terms-checkbox a:hover {
+            color: #059669;
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            font-weight: 800;
+            padding: 0.85rem 1.2rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-section {
+            text-align: center;
+            margin-top: 1rem;
+            flex-shrink: 0;
+        }
+
+        .login-section p {
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+
+        .login-section a {
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-left: 0.2rem;
+        }
+
+        .login-section a:hover {
+            color: #059669;
+            text-decoration: underline;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .register-wrapper {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .register-content {
+                display: none;
+            }
+
+            .form-card {
+                max-width: 420px;
+                margin: 0 auto;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 0.75rem;
+            }
+
+            .form-card {
+                padding: 1.75rem 1.25rem;
+                max-height: none;
+            }
+
+            .form-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .register-content h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 0.75rem;
+            }
+
+            .form-card {
+                padding: 1.25rem 1rem;
+                border-radius: 1.1rem;
+                max-height: none;
+            }
+
+            .form-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .form-group {
+                margin-bottom: 0.85rem;
+            }
+
+            .logo-box {
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-wrapper">
+            <!-- Left side - Content -->
+            <div class="register-content">
+                <h1>
+                    Join <span class="highlight">Xiwen<span style="color: #10b981;">box</span></span> Today
+                </h1>
+                <p>Create an account and start your journey with us. Manage products, track inventory, and scale your business.</p>
+
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Get Started Fast</h3>
+                            <p>Sign up in seconds</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Track Performance</h3>
+                            <p>Monitor sales analytics</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>24/7 Support</h3>
+                            <p>Always here to help</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>100% Secure</h3>
+                            <p>Enterprise security</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side - Registration Form -->
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="logo-box">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h2>Create Account</h2>
+                    <p>Join our community</p>
+                </div>
+
+                <form action="/register" method="post" id="registerForm">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user" style="color: #10b981; margin-right: 0.3rem;"></i>
+                            Username
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input 
+                                id="username" 
+                                name="username" 
+                                type="text" 
+                                required 
+                                class="form-input" 
+                                placeholder="Choose username"
+                                minlength="3"
+                                maxlength="20">
+                            <i class="fas fa-user form-input-icon"></i>
+                        </div>
+                        <span class="helper-text">3-20 characters</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope" style="color: #10b981; margin-right: 0.3rem;"></i>
+                            Email
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input 
+                                id="email" 
+                                name="email" 
+                                type="email" 
+                                required 
+                                class="form-input" 
+                                placeholder="your@email.com">
+                            <i class="fas fa-envelope form-input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock" style="color: #10b981; margin-right: 0.3rem;"></i>
+                            Password
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input 
+                                id="password" 
+                                name="password" 
+                                type="password" 
+                                required 
+                                class="form-input" 
+                                placeholder="Strong password"
+                                minlength="6">
+                            <i class="fas fa-lock form-input-icon"></i>
+                        </div>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="strengthBar"></div>
+                        </div>
+                        <div class="password-strength-text" id="strengthText"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            <i class="fas fa-lock-open" style="color: #10b981; margin-right: 0.3rem;"></i>
+                            Confirm
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input 
+                                id="confirmPassword" 
+                                name="confirmPassword" 
+                                type="password" 
+                                required 
+                                class="form-input" 
+                                placeholder="Confirm password">
+                            <i class="fas fa-lock-open form-input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="terms-checkbox">
+                        <input 
+                            id="terms" 
+                            name="terms" 
+                            type="checkbox" 
+                            required>
+                        <label for="terms">
+                            I agree to <a href="#">Terms</a> and <a href="#">Privacy</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-user-check"></i>
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="login-section">
+                    <p>
+                        Have account?
+                        <a href="/login">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password strength indicator
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+
+        function calculatePasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^a-zA-Z\d]/.test(password)) strength++;
+            return strength;
+        }
+
+        passwordInput.addEventListener('input', () => {
+            const strength = calculatePasswordStrength(passwordInput.value);
+            
+            strengthBar.className = 'password-strength-bar';
+            if (strength === 0) {
+                strengthText.textContent = '';
+            } else if (strength <= 2) {
+                strengthBar.classList.add('weak');
+                strengthText.textContent = '⚠️ Weak';
+                strengthText.style.color = '#ef4444';
+            } else if (strength === 3) {
+                strengthBar.classList.add('medium');
+                strengthText.textContent = '⚡ Medium';
+                strengthText.style.color = '#f59e0b';
+            } else {
+                strengthBar.classList.add('strong');
+                strengthText.textContent = '✓ Strong';
+                strengthText.style.color = '#10b981';
+            }
+        });
+
+        // Form validation
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            const password = passwordInput.value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+                return;
+            }
+
+            if (calculatePasswordStrength(password) < 2) {
+                e.preventDefault();
+                alert('Password is too weak!');
+                return;
+            }
+
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+            submitBtn.disabled = true;
+        });
+
+        // Password visibility toggle
+        const passwordIcon = document.querySelector('.form-input-wrapper:nth-of-type(3) .form-input-icon');
+        if (passwordIcon) {
+            passwordIcon.style.cursor = 'pointer';
+            passwordIcon.addEventListener('click', () => {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    passwordIcon.classList.remove('fa-lock');
+                    passwordIcon.classList.add('fa-lock-open');
+                } else {
+                    passwordInput.type = 'password';
+                    passwordIcon.classList.remove('fa-lock-open');
+                    passwordIcon.classList.add('fa-lock');
+                }
+            });
+        }
+
+        // Confirm password field toggle
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const confirmPasswordIcon = document.querySelector('.form-input-wrapper:nth-of-type(4) .form-input-icon');
+        if (confirmPasswordIcon) {
+            confirmPasswordIcon.style.cursor = 'pointer';
+            confirmPasswordIcon.addEventListener('click', () => {
+                if (confirmPasswordInput.type === 'password') {
+                    confirmPasswordInput.type = 'text';
+                    confirmPasswordIcon.classList.remove('fa-lock-open');
+                    confirmPasswordIcon.classList.add('fa-lock');
+                } else {
+                    confirmPasswordInput.type = 'password';
+                    confirmPasswordIcon.classList.remove('fa-lock');
+                    confirmPasswordIcon.classList.add('fa-lock-open');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
